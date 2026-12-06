@@ -1,0 +1,421 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="{{ product.name }} — discover the collection at NOIR.">
+
+    <title>{{ product.name }} — NOIR</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ==========================================
+     01. ANNOUNCEMENT BAR
+=========================================== -->
+
+<div class="announcement-bar">
+    <p>Complimentary shipping on orders over $150</p>
+</div>
+
+
+<!-- ==========================================
+     02. HEADER
+=========================================== -->
+
+<header class="header" id="header">
+
+    <div class="header-container">
+
+        <a href="{% url 'home' %}" class="logo">
+            NOIR<span>.</span>
+        </a>
+
+        <nav class="navigation">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                Home
+            </a>
+
+            <a href="{% url 'catalog' %}" class="nav-link active">
+                Shop
+            </a>
+
+            <a href="{% url 'home' %}#collections" class="nav-link">
+                Collections
+            </a>
+
+            <a href="{% url 'home' %}#about" class="nav-link">
+                About
+            </a>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <button class="header-icon search-toggle" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <a href="{% url 'cart' %}" class="header-icon cart-icon" aria-label="Shopping cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+
+            <button class="mobile-menu-btn" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ==========================================
+     03. PRODUCT DETAIL
+=========================================== -->
+
+<main class="product-detail-page">
+
+    <!-- Breadcrumbs -->
+    <div class="product-breadcrumb">
+
+        <a href="{% url 'home' %}">Home</a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <a href="{% url 'catalog' %}">Shop</a>
+
+        <i class="fa-solid fa-chevron-right"></i>
+
+        <span>{{ product.name }}</span>
+
+    </div>
+
+
+    <section class="product-detail-container">
+
+        <!-- ======================================
+             PRODUCT IMAGE
+        ======================================= -->
+
+        <div class="product-detail-image">
+
+            {% if product.is_new %}
+                <span class="product-detail-badge">NEW ARRIVAL</span>
+            {% endif %}
+
+            {% if product.image %}
+
+                <img
+                    src="{{ product.image.url }}"
+                    alt="{{ product.name }}"
+                >
+
+            {% else %}
+
+                <img
+                    src="{% static 'main/img/product-01.jpg' %}"
+                    alt="{{ product.name }}"
+                >
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ======================================
+             PRODUCT INFORMATION
+        ======================================= -->
+
+        <div class="product-detail-info">
+
+            <span class="section-eyebrow">
+                {{ product.category.name|upper }}
+            </span>
+
+            <h1>{{ product.name }}</h1>
+
+
+            <!-- Price -->
+            <div class="product-detail-price">
+
+                <span>
+                    ${{ product.price|floatformat:2 }}
+                </span>
+
+                {% if product.old_price %}
+                    <del>
+                        ${{ product.old_price|floatformat:2 }}
+                    </del>
+                {% endif %}
+
+            </div>
+
+
+            <div class="product-detail-divider"></div>
+
+
+            <!-- Description -->
+            <div class="product-description">
+
+                <h3>Product Description</h3>
+
+                {% if product.description %}
+
+                    <p>{{ product.description|linebreaksbr }}</p>
+
+                {% else %}
+
+                    <p>
+                        Discover timeless design and effortless
+                        sophistication with this NOIR essential.
+                    </p>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ======================================
+                 PRODUCT SPECIFICATIONS
+            ======================================= -->
+
+            <div class="product-specifications">
+
+                <div class="product-specification">
+
+                    <span>Category</span>
+
+                    <span>{{ product.category.name }}</span>
+
+                </div>
+
+                <div class="product-specification">
+
+                    <span>Collection</span>
+
+                    <span>{{ product.get_gender_display }}</span>
+
+                </div>
+
+                <div class="product-specification">
+
+                    <span>Availability</span>
+
+                    {% if product.stock > 0 %}
+
+                        <span class="stock-available">
+                            In Stock
+                        </span>
+
+                    {% else %}
+
+                        <span class="stock-unavailable">
+                            Out of Stock
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <!-- ======================================
+                 ADD TO CART FORM
+            ======================================= -->
+
+            {% if product.stock > 0 %}
+
+                <form
+                    method="POST"
+                    action="{% url 'add_to_cart' product.id %}"
+                    class="product-cart-form"
+                >
+
+                    {% csrf_token %}
+
+                    <div class="product-quantity">
+
+                        <label for="product-quantity">
+                            Quantity
+                        </label>
+
+                        <input
+                            type="number"
+                            id="product-quantity"
+                            name="quantity"
+                            value="1"
+                            min="1"
+                            max="{{ product.stock }}"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" class="product-add-btn">
+
+                        Add to Cart
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <button class="product-add-btn" disabled>
+                    Out of Stock
+                </button>
+
+            {% endif %}
+
+
+            <!-- ======================================
+                 ADDITIONAL INFORMATION
+            ======================================= -->
+
+            <div class="product-extra-info">
+
+                <div>
+                    <i class="fa-solid fa-truck"></i>
+                    <span>Complimentary shipping over $150</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span>Easy returns and exchanges</span>
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Secure shopping experience</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- ==========================================
+     04. FOOTER
+=========================================== -->
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+
+            <a href="{% url 'home' %}" class="logo footer-logo">
+                NOIR<span>.</span>
+            </a>
+
+            <p>
+                Contemporary fashion.<br>
+                Timeless by nature.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Pinterest">
+                    <i class="fa-brands fa-pinterest-p"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>SHOP</h4>
+
+            <a href="{% url 'catalog' %}?category=women">Women</a>
+            <a href="{% url 'catalog' %}?category=men">Men</a>
+            <a href="{% url 'catalog' %}?category=accessories">Accessories</a>
+            <a href="{% url 'catalog' %}">All Products</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>INFORMATION</h4>
+
+            <a href="{% url 'home' %}#about">About NOIR</a>
+            <a href="{% url 'home' %}#collections">Collections</a>
+            <a href="#">Shipping & Returns</a>
+            <a href="#">Privacy Policy</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h4>CUSTOMER CARE</h4>
+
+            <a href="#">Help Center</a>
+            <a href="#">Size Guide</a>
+            <a href="#">Order Tracking</a>
+            <a href="#">FAQ</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 NOIR. All rights reserved.
+        </p>
+
+        <span>
+            DESIGNED WITH INTENTION.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- ==========================================
+     05. JAVASCRIPT
+=========================================== -->
+
+<script src="{% static 'main/js/app.js' %}"></script>
+
+</body>
+</html>

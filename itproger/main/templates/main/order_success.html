@@ -1,0 +1,62 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed — NOIR</title>
+
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="announcement-bar">
+    <p>Thank you for choosing NOIR.</p>
+</div>
+
+<header class="header">
+    <div class="header-container">
+        <a href="{% url 'home' %}" class="logo">NOIR<span>.</span></a>
+    </div>
+</header>
+
+<main class="order-success-page">
+
+    <span class="section-eyebrow">THANK YOU</span>
+
+    <h1>Your order has been placed.</h1>
+
+    <p>
+        Thank you for shopping with NOIR.
+        We have received your order and will process it shortly.
+    </p>
+
+    <div class="order-success-details">
+        <span>ORDER NUMBER</span>
+        <strong>#{{ order.id }}</strong>
+
+        <span>ORDER TOTAL</span>
+        <strong>${{ order.total_price|floatformat:2 }}</strong>
+
+        <span>STATUS</span>
+        <strong>{{ order.get_status_display }}</strong>
+    </div>
+
+    <a href="{% url 'catalog' %}" class="btn btn-primary">
+        Continue Shopping
+    </a>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-bottom">
+        <p>© 2026 NOIR. All rights reserved.</p>
+        <span>DESIGNED WITH INTENTION.</span>
+    </div>
+</footer>
+
+</body>
+</html>

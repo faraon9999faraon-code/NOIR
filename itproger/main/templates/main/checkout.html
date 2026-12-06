@@ -1,0 +1,313 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Complete your NOIR order.">
+
+    <title>Checkout — NOIR</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<div class="announcement-bar">
+    <p>Complimentary shipping on orders over $150</p>
+</div>
+
+<header class="header" id="header">
+    <div class="header-container">
+
+        <a href="{% url 'home' %}" class="logo">
+            NOIR<span>.</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="{% url 'home' %}" class="nav-link">Home</a>
+            <a href="{% url 'catalog' %}" class="nav-link">Shop</a>
+            <a href="{% url 'home' %}#collections" class="nav-link">Collections</a>
+            <a href="{% url 'home' %}#about" class="nav-link">About</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="{% url 'cart' %}" class="header-icon cart-icon">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count">{{ total_quantity }}</span>
+            </a>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="checkout-page">
+
+    <div class="checkout-heading">
+        <span class="section-eyebrow">ALMOST YOURS</span>
+        <h1>Checkout</h1>
+        <p>Complete your details to place your order.</p>
+    </div>
+
+
+    {% if messages %}
+        <div class="checkout-messages">
+            {% for message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+
+    <form method="POST" class="checkout-layout">
+
+        {% csrf_token %}
+
+        <section class="checkout-form-section">
+
+            <div class="checkout-form-block">
+
+                <span class="checkout-step">01 — CONTACT INFORMATION</span>
+                <h2>Your Details</h2>
+
+                <div class="checkout-field">
+                    <label for="customer_name">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="customer_name"
+                        name="customer_name"
+                        value="{{ form_data.customer_name|default:'' }}"
+                        maxlength="150"
+                        autocomplete="name"
+                        required
+                    >
+
+                    {% if errors.customer_name %}
+                        <small class="checkout-error">{{ errors.customer_name }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="checkout-field">
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ form_data.email|default:'' }}"
+                        maxlength="254"
+                        autocomplete="email"
+                        required
+                    >
+
+                    {% if errors.email %}
+                        <small class="checkout-error">{{ errors.email }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="checkout-field">
+                    <label for="phone">Phone Number</label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value="{{ form_data.phone|default:'' }}"
+                        maxlength="30"
+                        autocomplete="tel"
+                        required
+                    >
+
+                    {% if errors.phone %}
+                        <small class="checkout-error">{{ errors.phone }}</small>
+                    {% endif %}
+                </div>
+
+            </div>
+
+
+            <div class="checkout-form-block">
+
+                <span class="checkout-step">02 — DELIVERY</span>
+                <h2>Delivery Address</h2>
+
+                <div class="checkout-field">
+                    <label for="city">City</label>
+
+                    <input
+                        type="text"
+                        id="city"
+                        name="city"
+                        value="{{ form_data.city|default:'' }}"
+                        maxlength="100"
+                        autocomplete="address-level2"
+                        required
+                    >
+
+                    {% if errors.city %}
+                        <small class="checkout-error">{{ errors.city }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="checkout-field">
+                    <label for="address">Street Address</label>
+
+                    <input
+                        type="text"
+                        id="address"
+                        name="address"
+                        value="{{ form_data.address|default:'' }}"
+                        maxlength="255"
+                        autocomplete="street-address"
+                        required
+                    >
+
+                    {% if errors.address %}
+                        <small class="checkout-error">{{ errors.address }}</small>
+                    {% endif %}
+                </div>
+
+                <div class="checkout-field">
+                    <label for="postal_code">Postal Code (Optional)</label>
+
+                    <input
+                        type="text"
+                        id="postal_code"
+                        name="postal_code"
+                        value="{{ form_data.postal_code|default:'' }}"
+                        maxlength="20"
+                        autocomplete="postal-code"
+                    >
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <aside class="checkout-summary">
+
+            <span class="checkout-step">03 — YOUR ORDER</span>
+            <h2>Order Summary</h2>
+
+            <div class="checkout-summary-products">
+
+                {% for item in cart_items %}
+
+                    <div class="checkout-summary-item">
+
+                        <div class="checkout-summary-image">
+
+                            {% if item.product.image %}
+                                <img
+                                    src="{{ item.product.image.url }}"
+                                    alt="{{ item.product.name }}"
+                                >
+                            {% else %}
+                                <img
+                                    src="{% static 'main/img/product-01.jpg' %}"
+                                    alt="{{ item.product.name }}"
+                                >
+                            {% endif %}
+
+                        </div>
+
+                        <div class="checkout-summary-info">
+                            <h3>{{ item.product.name }}</h3>
+                            <p>Quantity: {{ item.quantity }}</p>
+                            <span>${{ item.item_total|floatformat:2 }}</span>
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="checkout-summary-line">
+                <span>Subtotal</span>
+                <span>${{ subtotal|floatformat:2 }}</span>
+            </div>
+
+            <div class="checkout-summary-line">
+                <span>Shipping</span>
+                <span>${{ shipping_cost|floatformat:2 }}</span>
+            </div>
+
+            <div class="checkout-summary-divider"></div>
+
+            <div class="checkout-summary-total">
+                <span>Total</span>
+                <strong>${{ total|floatformat:2 }}</strong>
+            </div>
+
+
+            <button type="submit" class="checkout-place-order-btn">
+                Place Order
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+
+            <p class="checkout-secure-note">
+                <i class="fa-solid fa-lock"></i>
+                Your information is handled securely.
+            </p>
+
+        </aside>
+
+    </form>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <div class="footer-brand">
+            <a href="{% url 'home' %}" class="logo footer-logo">
+                NOIR<span>.</span>
+            </a>
+
+            <p>
+                Contemporary fashion.<br>
+                Timeless by nature.
+            </p>
+        </div>
+
+        <div class="footer-column">
+            <h4>SHOP</h4>
+            <a href="{% url 'catalog' %}">All Products</a>
+            <a href="{% url 'catalog' %}?category=women">Women</a>
+            <a href="{% url 'catalog' %}?category=men">Men</a>
+        </div>
+
+        <div class="footer-column">
+            <h4>INFORMATION</h4>
+            <a href="{% url 'home' %}#about">About NOIR</a>
+            <a href="{% url 'home' %}#collections">Collections</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 NOIR. All rights reserved.</p>
+        <span>DESIGNED WITH INTENTION.</span>
+    </div>
+
+</footer>
+
+<script src="{% static 'main/js/app.js' %}"></script>
+
+</body>
+</html>

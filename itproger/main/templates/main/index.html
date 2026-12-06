@@ -1,0 +1,622 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NOIR — contemporary fashion, timeless elegance and carefully selected collections for everyone.">
+    <title>NOIR — Modern Fashion Store</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="{% static 'main/css/style.css' %}">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+<!-- ==========================================
+     01. ANNOUNCEMENT BAR
+=========================================== -->
+
+<div class="announcement-bar">
+    <p>Complimentary shipping on orders over $150</p>
+</div>
+
+
+<!-- ==========================================
+     02. HEADER / NAVIGATION
+=========================================== -->
+
+<header class="header" id="header">
+
+    <div class="header-container">
+
+        <a href="{% url 'home' %}" class="logo">
+            NOIR<span>.</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="navigation">
+
+            <a href="{% url 'home' %}" class="nav-link active">
+                Home
+            </a>
+
+            <a href="{% url 'catalog' %}" class="nav-link">
+                Shop
+            </a>
+
+            <a href="#collections" class="nav-link">
+                Collections
+            </a>
+
+            <a href="#about" class="nav-link">
+                About
+            </a>
+
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="header-actions">
+
+            <button class="header-icon search-toggle" aria-label="Search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <a href="#wishlist" class="header-icon" aria-label="Wishlist">
+                <i class="fa-regular fa-heart"></i>
+            </a>
+
+            <a href="{% url 'cart' %}" class="header-icon cart-icon" aria-label="Shopping cart">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+
+            <!-- Mobile Menu -->
+            <button class="mobile-menu-btn" aria-label="Open menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- ==========================================
+     03. HERO SECTION
+=========================================== -->
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="section-eyebrow">
+            THE NEW SEASON — 2026
+        </span>
+
+        <h1>
+            Elegance is<br>
+            <span>an attitude.</span>
+        </h1>
+
+        <p>
+            Discover contemporary essentials and timeless
+            pieces designed to become part of your story.
+        </p>
+
+        <a href="{% url 'catalog' %}" class="btn btn-primary">
+            Explore Collection
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img
+            src="{% static 'main/img/hero.jpg' %}"
+            alt="NOIR contemporary fashion campaign"
+        >
+
+        <div class="hero-image-label">
+            <span>01 / 03</span>
+            <span>NEW COLLECTION</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     04. BRAND INTRODUCTION
+=========================================== -->
+
+<section class="brand-intro" id="about">
+
+    <span class="section-eyebrow">
+        OUR PHILOSOPHY
+    </span>
+
+    <h2>
+        Less, but better.<br>
+        <span>Always timeless.</span>
+    </h2>
+
+    <p>
+        NOIR is built around the idea that style goes beyond
+        trends. We bring together thoughtful design,
+        quality essentials and effortless sophistication.
+    </p>
+
+</section>
+
+
+<!-- ==========================================
+     05. SHOP BY CATEGORY
+=========================================== -->
+
+<section class="categories section-container" id="collections">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-eyebrow">DISCOVER NOIR</span>
+            <h2>Shop by category</h2>
+        </div>
+
+        <a href="{% url 'catalog' %}" class="text-link">
+            View All
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="category-grid">
+
+        <!-- Women's Category -->
+        <a href="{% url 'catalog' %}?category=women" class="category-card">
+
+            <img
+                src="{% static 'main/img/category-women.jpg' %}"
+                alt="Women's fashion collection"
+            >
+
+            <div class="category-overlay">
+                <span>01 — COLLECTION</span>
+                <h3>Women</h3>
+                <span class="category-link">
+                    Explore Collection
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </div>
+
+        </a>
+
+        <!-- Men's Category -->
+        <a href="{% url 'catalog' %}?category=men" class="category-card">
+
+            <img
+                src="{% static 'main/img/category-men.jpg' %}"
+                alt="Men's fashion collection"
+            >
+
+            <div class="category-overlay">
+                <span>02 — COLLECTION</span>
+                <h3>Men</h3>
+                <span class="category-link">
+                    Explore Collection
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </div>
+
+        </a>
+
+        <!-- Accessories Category -->
+        <a href="{% url 'catalog' %}?category=accessories" class="category-card">
+
+            <img
+                src="{% static 'main/img/category-accessories.jpg' %}"
+                alt="NOIR accessories collection"
+            >
+
+            <div class="category-overlay">
+                <span>03 — COLLECTION</span>
+                <h3>Accessories</h3>
+                <span class="category-link">
+                    Explore Collection
+                    <i class="fa-solid fa-arrow-right"></i>
+                </span>
+            </div>
+
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     06. NEW ARRIVALS
+=========================================== -->
+
+<section class="new-arrivals section-container">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-eyebrow">JUST ARRIVED</span>
+            <h2>New arrivals</h2>
+        </div>
+
+        <a href="{% url 'catalog' %}" class="text-link">
+            Discover All
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in new_arrivals %}
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                {% if product.is_new %}
+                    <span class="product-badge">NEW</span>
+                {% endif %}
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <a href="{% url 'product_detail' product.slug %}">
+
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <img
+                            src="{% static 'main/img/product-01.jpg' %}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+                    {% endif %}
+
+                </a>
+
+                <!-- Django Quick Add -->
+                <form
+                    class="quick-add-form"
+                    method="POST"
+                    action="{% url 'add_to_cart' product.id %}"
+                >
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+
+                    <button type="submit" class="quick-add-btn">
+                        Quick Add
+                    </button>
+                </form>
+
+            </div>
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    {{ product.get_gender_display|upper }}
+                </span>
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="product-price">
+                    ${{ product.price|floatformat:2 }}
+                </p>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+            <p>No new arrivals available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     07. EDITORIAL BANNER
+=========================================== -->
+
+<section class="editorial-banner">
+
+    <img
+        src="{% static 'main/img/editorial.jpg' %}"
+        alt="NOIR editorial fashion campaign"
+    >
+
+    <div class="editorial-content">
+
+        <span class="section-eyebrow">
+            THE ART OF EVERYDAY
+        </span>
+
+        <h2>
+            Designed to last.<br>
+            Made to inspire.
+        </h2>
+
+        <a href="{% url 'catalog' %}" class="btn btn-light">
+            Discover NOIR
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     08. BEST SELLERS
+=========================================== -->
+
+<section class="best-sellers section-container">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-eyebrow">CUSTOMER FAVORITES</span>
+            <h2>Best sellers</h2>
+        </div>
+
+        <a href="{% url 'catalog' %}" class="text-link">
+            Shop All
+            <i class="fa-solid fa-arrow-right"></i>
+        </a>
+
+    </div>
+
+    <div class="product-grid">
+
+        {% for product in best_sellers %}
+
+        <article class="product-card">
+
+            <div class="product-image">
+
+                <span class="product-badge">POPULAR</span>
+
+                <button class="wishlist-btn" aria-label="Add to wishlist">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+                <a href="{% url 'product_detail' product.slug %}">
+
+                    {% if product.image %}
+                        <img
+                            src="{{ product.image.url }}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+                    {% else %}
+                        <img
+                            src="{% static 'main/img/product-05.jpg' %}"
+                            alt="{{ product.name }}"
+                            loading="lazy"
+                        >
+                    {% endif %}
+
+                </a>
+
+                <!-- Django Quick Add -->
+                <form
+                    class="quick-add-form"
+                    method="POST"
+                    action="{% url 'add_to_cart' product.id %}"
+                >
+                    {% csrf_token %}
+                    <input type="hidden" name="quantity" value="1">
+
+                    <button type="submit" class="quick-add-btn">
+                        Quick Add
+                    </button>
+                </form>
+
+            </div>
+
+            <div class="product-info">
+
+                <span class="product-category">
+                    {{ product.get_gender_display|upper }}
+                </span>
+
+                <h3>{{ product.name }}</h3>
+
+                <p class="product-price">
+                    ${{ product.price|floatformat:2 }}
+                </p>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+            <p>No best sellers available yet.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- ==========================================
+     09. NEWSLETTER
+=========================================== -->
+
+<section class="newsletter">
+
+    <span class="section-eyebrow">
+        STAY IN THE KNOW
+    </span>
+
+    <h2>
+        A little more NOIR<br>
+        in your inbox.
+    </h2>
+
+    <p>
+        Subscribe to receive updates on new collections,
+        exclusive releases and more.
+    </p>
+
+    <form class="newsletter-form">
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter your email address"
+            required
+        >
+
+        <button type="submit" aria-label="Subscribe">
+            Subscribe
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+    </form>
+
+    <span class="newsletter-note">
+        By subscribing, you agree to receive NOIR updates.
+    </span>
+
+</section>
+
+</main>
+
+
+<!-- ==========================================
+     10. FOOTER
+=========================================== -->
+
+<footer class="footer">
+
+    <div class="footer-main">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+
+            <a href="{% url 'home' %}" class="logo footer-logo">
+                NOIR<span>.</span>
+            </a>
+
+            <p>
+                Contemporary fashion.<br>
+                Timeless by nature.
+            </p>
+
+            <div class="social-links">
+
+                <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+
+                <a href="#" aria-label="Pinterest">
+                    <i class="fa-brands fa-pinterest-p"></i>
+                </a>
+
+                <a href="#" aria-label="Facebook">
+                    <i class="fa-brands fa-facebook-f"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Shopping -->
+        <div class="footer-column">
+
+            <h4>SHOP</h4>
+
+            <a href="{% url 'catalog' %}?category=women">Women</a>
+            <a href="{% url 'catalog' %}?category=men">Men</a>
+            <a href="{% url 'catalog' %}?category=accessories">Accessories</a>
+            <a href="{% url 'catalog' %}">New Arrivals</a>
+
+        </div>
+
+
+        <!-- Information -->
+        <div class="footer-column">
+
+            <h4>INFORMATION</h4>
+
+            <a href="#about">About NOIR</a>
+            <a href="#collections">Collections</a>
+            <a href="#">Shipping & Returns</a>
+            <a href="#">Privacy Policy</a>
+
+        </div>
+
+
+        <!-- Customer Care -->
+        <div class="footer-column">
+
+            <h4>CUSTOMER CARE</h4>
+
+            <a href="#">Help Center</a>
+            <a href="#">Size Guide</a>
+            <a href="#">Order Tracking</a>
+            <a href="#">FAQ</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <p>
+            © 2026 NOIR. All rights reserved.
+        </p>
+
+        <span>
+            DESIGNED WITH INTENTION.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<!-- ==========================================
+     11. JAVASCRIPT
+=========================================== -->
+
+<script src="{% static 'main/js/app.js' %}"></script>
+
+</body>
+</html>

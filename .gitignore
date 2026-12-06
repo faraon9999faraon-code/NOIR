@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+
+# Django
+*.log
+staticfiles/
+
+# Local databases
+db.sqlite3
+db_backup.sqlite3
+
+# Media files (will be stored in Cloudinary)
+itproger/media/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local data exports and alternative settings
+**/noir_data.json
+**/settings_postgresql.py
