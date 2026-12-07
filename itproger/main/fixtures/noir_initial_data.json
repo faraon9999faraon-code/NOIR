@@ -1,41 +1,5 @@
 [
 {
-  "model": "main.category",
-  "pk": 1,
-  "fields": {
-    "name": "Women",
-    "slug": "women",
-    "description": "",
-    "image": "",
-    "is_active": true,
-    "created_at": "2026-12-03T15:19:26.042Z"
-  }
-},
-{
-  "model": "main.category",
-  "pk": 2,
-  "fields": {
-    "name": "Men",
-    "slug": "men",
-    "description": "",
-    "image": "",
-    "is_active": true,
-    "created_at": "2026-12-03T15:19:32.071Z"
-  }
-},
-{
-  "model": "main.category",
-  "pk": 3,
-  "fields": {
-    "name": "Accessories",
-    "slug": "accessories",
-    "description": "",
-    "image": "",
-    "is_active": true,
-    "created_at": "2026-12-03T15:20:37.523Z"
-  }
-},
-{
   "model": "main.product",
   "pk": 2,
   "fields": {
@@ -110,9 +74,9 @@
     "is_active": true,
     "is_new": true,
     "is_bestseller": false,
-    "stock": 17,
+    "stock": 15,
     "created_at": "2026-12-05T10:55:58.724Z",
-    "updated_at": "2026-12-05T11:19:35.081Z"
+    "updated_at": "2026-12-06T06:04:55.229Z"
   }
 },
 {
@@ -156,84 +120,203 @@
   }
 },
 {
-  "model": "main.order",
-  "pk": 1,
+  "model": "main.product",
+  "pk": 8,
   "fields": {
-    "customer_name": "Maximus Meridiy",
-    "email": "gladiator@gmail.com",
-    "phone": "996 334 555 666",
-    "address": "house 123",
-    "city": "Rome",
-    "postal_code": "4356",
-    "shipping_cost": "5.00",
-    "status": "pending",
-    "created_at": "2026-12-05T11:11:40.377Z",
-    "updated_at": "2026-12-05T11:11:40.377Z"
+    "category": 2,
+    "name": "Premium Leather Jacket",
+    "slug": "premium-leather-jacket",
+    "description": "A premium leather jacket designed for a timeless and sophisticated wardrobe. Featuring a clean silhouette, smooth leather texture, structured shoulders and refined metal hardware. A versatile piece that combines contemporary style with classic elegance.\r\n\r\nMaterial: 100% Genuine Leather\r\nFit: Regular Fit\r\nClosure: Front Zipper\r\nColors: Black, Dark Brown\r\nSizes: S, M, L, XL, XXL\r\nLining: Soft Polyester",
+    "price": "350.00",
+    "old_price": "420.00",
+    "gender": "men",
+    "image": "products/premium-leather-jacket.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": false,
+    "stock": 15,
+    "created_at": "2026-12-06T06:31:43.601Z",
+    "updated_at": "2026-12-06T06:31:43.601Z"
   }
 },
 {
-  "model": "main.order",
-  "pk": 2,
+  "model": "main.product",
+  "pk": 9,
   "fields": {
-    "customer_name": "Maximus Meridiy",
-    "email": "gladiator@gmail.com",
-    "phone": "+996334555666",
-    "address": "house 123",
-    "city": "Rome",
-    "postal_code": "4356",
-    "shipping_cost": "5.00",
-    "status": "pending",
-    "created_at": "2026-12-05T11:13:02.578Z",
-    "updated_at": "2026-12-05T11:13:02.578Z"
+    "category": 1,
+    "name": "Wool Wrap Coat",
+    "slug": "wool-wrap-coat",
+    "description": "A sophisticated wool wrap coat designed for effortless elegance. Featuring a relaxed silhouette, a beautifully structured collar and a matching waist belt. Its timeless design makes it a versatile addition to any modern wardrobe.\r\n\r\nMaterial: 80% Wool, 20% Cashmere\r\nFit: Relaxed Fit\r\nClosure: Waist Belt\r\nColors: Ivory, Black, Camel\r\nSizes: XS, S, M, L, XL\r\nLining: Viscose",
+    "price": "380.00",
+    "old_price": "460.00",
+    "gender": "women",
+    "image": "products/wool-wrap-coat.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": true,
+    "stock": 15,
+    "created_at": "2026-12-06T06:35:19.231Z",
+    "updated_at": "2026-12-06T06:35:19.231Z"
   }
 },
 {
-  "model": "main.order",
-  "pk": 3,
+  "model": "main.product",
+  "pk": 10,
   "fields": {
-    "customer_name": "Maximus Meridiy",
-    "email": "gladiator@gmail.com",
-    "phone": "+996334555666",
-    "address": "house 123",
-    "city": "Rome",
-    "postal_code": "4356",
-    "shipping_cost": "5.00",
-    "status": "pending",
-    "created_at": "2026-12-05T11:19:35.077Z",
-    "updated_at": "2026-12-05T11:19:35.077Z"
+    "category": 2,
+    "name": "Cashmere Turtleneck",
+    "slug": "cashmere-turtleneck",
+    "description": "A refined cashmere-blend turtleneck designed for understated luxury. Featuring a soft knitted texture, a comfortable fit and a timeless high neckline. An essential piece for creating sophisticated everyday looks.\r\nMaterial: 70% Wool, 30% Cashmere\r\n\r\nFit: Relaxed Fit\r\nNeckline: Ribbed Turtleneck\r\nColors: Ivory, Charcoal, Black\r\nSizes: S, M, L, XL, XXL\r\nDetails: Ribbed cuffs and hem",
+    "price": "210.00",
+    "old_price": "260.00",
+    "gender": "men",
+    "image": "products/cashmere-turtleneck.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": false,
+    "stock": 21,
+    "created_at": "2026-12-06T08:41:17.227Z",
+    "updated_at": "2026-12-06T08:41:17.227Z"
   }
 },
 {
-  "model": "main.orderitem",
-  "pk": 1,
+  "model": "main.product",
+  "pk": 11,
   "fields": {
-    "order": 1,
-    "product": 6,
-    "product_name": "Tailored Coat",
-    "price": "420.00",
-    "quantity": 1
+    "category": 1,
+    "name": "Double-Breasted Wool Coat",
+    "slug": "double-breasted-wool-coat",
+    "description": "A timeless double-breasted coat crafted from a premium wool blend. Featuring a structured silhouette, elegant wide lapels and a matching waist belt, it combines classic elegance with modern sophistication. A versatile piece for everyday wear and refined occasions.\r\n- Material: 80% Wool, 20% Cashmere\r\n- Fit: Regular Fit\r\n- Closure: Double-Breasted Buttons with Belt\r\n- Colors: Black, Camel, Ivory\r\n- Sizes: XS, S, M, L, XL\r\n- Lining: Viscose",
+    "price": "390.00",
+    "old_price": "470.00",
+    "gender": "women",
+    "image": "products/double-breasted-wool-coat.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": false,
+    "stock": 21,
+    "created_at": "2026-12-06T08:49:44.580Z",
+    "updated_at": "2026-12-06T08:49:44.580Z"
   }
 },
 {
-  "model": "main.orderitem",
-  "pk": 2,
+  "model": "main.product",
+  "pk": 12,
   "fields": {
-    "order": 2,
-    "product": 3,
-    "product_name": "Knit Sweater",
-    "price": "160.00",
-    "quantity": 2
+    "category": 2,
+    "name": "Charcoal Tailored Suit",
+    "slug": "charcoal-tailored-suit",
+    "description": "A sophisticated tailored suit designed for the modern gentleman. Featuring a structured blazer, refined lapels and elegantly tapered trousers, this set combines timeless tailoring with contemporary style. Perfect for formal occasions and elevated everyday looks.\r\n- Material: 65% Polyester, 32% Viscose, 3% Elastane\r\n- Fit: Modern Slim Fit\r\n- Set: Two-Piece Suit\r\n- Closure: Two-Button Blazer\r\n- Colors: Charcoal, Black, Navy\r\n- Sizes: S, M, L, XL, XXL\r\n- Details: Notched Lapels and Side Pockets",
+    "price": "450.00",
+    "old_price": "520.00",
+    "gender": "men",
+    "image": "products/charcoal-tailored-suit.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": false,
+    "stock": 16,
+    "created_at": "2026-12-06T08:54:10.525Z",
+    "updated_at": "2026-12-06T08:54:10.525Z"
   }
 },
 {
-  "model": "main.orderitem",
-  "pk": 3,
+  "model": "main.product",
+  "pk": 13,
   "fields": {
-    "order": 3,
-    "product": 5,
-    "product_name": "Silk Blouse",
-    "price": "140.00",
-    "quantity": 1
+    "category": 1,
+    "name": "Silk Relaxed Shirt",
+    "slug": "silk-relaxed-shirt",
+    "description": "A refined silk shirt designed for effortless sophistication. Featuring a relaxed silhouette, elegant pointed collar and delicate button fastening. Its soft, fluid texture and timeless design make it an essential piece for both everyday styling and elevated occasions.\r\n- Material: 100% Silk\r\n- Fit: Relaxed Fit\r\n- Collar: Classic Pointed Collar\r\n- Closure: Front Button Closure\r\n- Colors: Ivory, Champagne, Black\r\n- Sizes: XS, S, M, L, XL\r\n- Sleeves: Long Sleeves with Button Cuffs",
+    "price": "175.00",
+    "old_price": "210.00",
+    "gender": "women",
+    "image": "products/silk-relaxed-shirt.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": false,
+    "stock": 21,
+    "created_at": "2026-12-06T09:03:13.549Z",
+    "updated_at": "2026-12-06T09:03:13.549Z"
+  }
+},
+{
+  "model": "main.product",
+  "pk": 14,
+  "fields": {
+    "category": 3,
+    "name": "Classic Stainless Steel Watch",
+    "slug": "classic-stainless-steel-watch",
+    "description": "A timeless wristwatch designed for understated elegance. Featuring a minimalist black dial, a polished stainless steel case and a refined genuine leather strap. Its versatile design makes it an essential accessory for both modern everyday outfits and formal occasions.\r\n- Movement: Quartz\r\n- Case Material: Stainless Steel\r\n- Strap Material: Genuine Leather\r\n- Dial Color: Black\r\n- Case Color: Silver\r\n- Strap Color: Black\r\n- Display: Analog\r\n- Water Resistance: 3 ATM\r\n- Case Diameter: 40 mm\r\n- Style: Minimalist",
+    "price": "240.00",
+    "old_price": "290.00",
+    "gender": "unisex",
+    "image": "products/classic-stainless-steel-watch.png",
+    "is_active": true,
+    "is_new": false,
+    "is_bestseller": false,
+    "stock": 15,
+    "created_at": "2026-12-06T09:20:26.995Z",
+    "updated_at": "2026-12-06T09:20:26.995Z"
+  }
+},
+{
+  "model": "main.product",
+  "pk": 15,
+  "fields": {
+    "category": 3,
+    "name": "Classic Leather Belt",
+    "slug": "classic-leather-belt",
+    "description": "A timeless leather belt crafted to complement a refined everyday wardrobe. Featuring a premium textured leather finish, a polished metal buckle and carefully stitched edges. Its minimalist design makes it a versatile accessory for both casual and formal outfits.\r\n- Material: 100% Genuine Leather\r\n- Buckle Material: Stainless Steel\r\n- Buckle Color: Brushed Silver\r\n- Belt Color: Black\r\n- Width: 3.5 cm\r\n- Sizes: 85 cm, 90 cm, 95 cm, 100 cm, 105 cm\r\n- Closure: Pin Buckle\r\n- Style: Classic Minimalist",
+    "price": "85.00",
+    "old_price": "110.00",
+    "gender": "unisex",
+    "image": "products/classic-leather-belt.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": false,
+    "stock": 25,
+    "created_at": "2026-12-06T09:30:07.461Z",
+    "updated_at": "2026-12-06T09:30:07.461Z"
+  }
+},
+{
+  "model": "main.product",
+  "pk": 16,
+  "fields": {
+    "category": 3,
+    "name": "Classic Aviator Sunglasses",
+    "slug": "classic-aviator-sunglasses",
+    "description": "A timeless pair of aviator sunglasses designed to bring effortless sophistication to any look. Featuring a lightweight metal frame, dark tinted lenses and refined detailing. Combining classic design with modern elegance, they are an essential accessory for every season.\r\n- Frame Material: Stainless Steel\r\n- Frame Color: Gold\r\n- Lens Color: Dark Brown\r\n- Lens Type: UV400 Protection\r\n- Frame Shape: Aviator\r\n- Lens Width: 58 mm\r\n- Bridge Width: 14 mm\r\n- Temple Length: 145 mm\r\n- Gender: Unisex\r\n- Includes: Protective Case and Cleaning Cloth",
+    "price": "120.00",
+    "old_price": "150.00",
+    "gender": "unisex",
+    "image": "products/classic-aviator-sunglasses.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": true,
+    "stock": 18,
+    "created_at": "2026-12-06T09:32:07.236Z",
+    "updated_at": "2026-12-06T09:32:07.236Z"
+  }
+},
+{
+  "model": "main.product",
+  "pk": 17,
+  "fields": {
+    "category": 3,
+    "name": "Classic Leather Wallet",
+    "slug": "classic-leather-wallet",
+    "description": "A refined leather wallet designed for everyday sophistication. Crafted with a premium textured finish, it features a compact bifold silhouette and carefully stitched edges. Combining practical functionality with timeless elegance, it is an essential accessory for a modern wardrobe.\r\n- Material: 100% Genuine Leather\r\n- Exterior: Textured Leather\r\n- Interior: Smooth Leather\r\n- Color: Black\r\n- Design: Bifold\r\n- Card Slots: 6\r\n- Banknote Compartment: 2\r\n- Coin Pocket: 1\r\n- Closure: Fold-Over\r\n- Dimensions: 11.5 × 9 × 2 cm",
+    "price": "95.00",
+    "old_price": "120.00",
+    "gender": "unisex",
+    "image": "products/classic-leather-wallet.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": false,
+    "stock": 19,
+    "created_at": "2026-12-06T09:44:24.006Z",
+    "updated_at": "2026-12-06T09:44:24.006Z"
   }
 }
 ]
