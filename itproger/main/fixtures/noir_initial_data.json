@@ -1,0 +1,239 @@
+[
+{
+  "model": "main.category",
+  "pk": 1,
+  "fields": {
+    "name": "Women",
+    "slug": "women",
+    "description": "",
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T15:19:26.042Z"
+  }
+},
+{
+  "model": "main.category",
+  "pk": 2,
+  "fields": {
+    "name": "Men",
+    "slug": "men",
+    "description": "",
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T15:19:32.071Z"
+  }
+},
+{
+  "model": "main.category",
+  "pk": 3,
+  "fields": {
+    "name": "Accessories",
+    "slug": "accessories",
+    "description": "",
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-12-03T15:20:37.523Z"
+  }
+},
+{
+  "model": "main.product",
+  "pk": 2,
+  "fields": {
+    "category": 1,
+    "name": "Wool Coat",
+    "slug": "wool-coat",
+    "description": "A timeless wool coat designed for effortless elegance. Crafted from a premium wool blend, it features a refined double-breasted silhouette, wide lapels, and a relaxed tailored fit. Its soft texture and versatile design make it an essential piece for autumn and winter wardrobes.\r\n\r\nFeatures:\r\n- Premium wool blend (70% wool, 30% polyamide)\r\n- Double-breasted button closure\r\n- Relaxed tailored fit\r\n- Wide notched lapels\r\n- Functional side pockets\r\n- Fully lined interior\r\n- Available in Ivory, Black, and Beige\r\n- Sizes: XS, S, M, L, XL",
+    "price": "320.00",
+    "old_price": "380.00",
+    "gender": "women",
+    "image": "products/wool_coat.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": true,
+    "stock": 15,
+    "created_at": "2026-12-05T10:33:51.125Z",
+    "updated_at": "2026-12-05T10:37:59.743Z"
+  }
+},
+{
+  "model": "main.product",
+  "pk": 3,
+  "fields": {
+    "category": 2,
+    "name": "Knit Sweater",
+    "slug": "knit-sweater",
+    "description": "A refined knit sweater designed for everyday comfort and understated sophistication. Crafted from a soft premium knit fabric, it features a classic crew neckline, ribbed trims, and a relaxed silhouette. Its versatile charcoal color makes it easy to pair with tailored trousers, denim, or casual essentials.\r\n\r\nFeatures:\r\n- Premium soft-touch knit fabric\r\n- Classic crew neckline\r\n- Ribbed cuffs and hem\r\n- Relaxed regular fit\r\n- Comfortable long sleeves\r\n- Minimalist charcoal finish\r\n- Available in Charcoal, Black, and Beige\r\n- Sizes: S, M, L, XL, XXL",
+    "price": "160.00",
+    "old_price": "190.00",
+    "gender": "men",
+    "image": "products/knit-sweater.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": false,
+    "stock": 18,
+    "created_at": "2026-12-05T10:43:51.075Z",
+    "updated_at": "2026-12-05T11:13:02.578Z"
+  }
+},
+{
+  "model": "main.product",
+  "pk": 4,
+  "fields": {
+    "category": 3,
+    "name": "Leather Bag",
+    "slug": "leather-bag",
+    "description": "An elegant structured handbag designed to complement both everyday outfits and sophisticated occasions. Crafted with a refined pebbled leather finish, it features a timeless silhouette, a polished gold-tone clasp, and a comfortable top handle. Its spacious interior offers practical storage while maintaining a clean and elegant appearance.\r\n\r\nFeatures:\r\n- Premium pebbled leather finish\r\n- Structured rectangular silhouette\r\n- Elegant gold-tone hardware\r\n- Secure front clasp closure\r\n- Comfortable top handle\r\n- Spacious lined interior\r\n- Interior zip pocket\r\n- Available in Black, Beige, and Brown\r\n- Dimensions: 28 × 20 × 11 cm",
+    "price": "290.00",
+    "old_price": "340.00",
+    "gender": "women",
+    "image": "products/leather-bag.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": true,
+    "stock": 12,
+    "created_at": "2026-12-05T10:48:38.835Z",
+    "updated_at": "2026-12-05T11:04:01.701Z"
+  }
+},
+{
+  "model": "main.product",
+  "pk": 5,
+  "fields": {
+    "category": 1,
+    "name": "Silk Blouse",
+    "slug": "silk-blouse",
+    "description": "An elegant silk blouse that brings effortless sophistication to any wardrobe. Designed with a relaxed silhouette, a refined pointed collar, and delicate button detailing, it offers a beautiful balance of comfort and timeless style. Its soft ivory finish makes it easy to style for both everyday outfits and more formal occasions.\r\n\r\nFeatures:\r\n- Premium silk-blend fabric\r\n- Smooth, soft-touch finish\r\n- Classic pointed collar\r\n- Front button closure\r\n- Long sleeves with button cuffs\r\n- Relaxed elegant fit\r\n- Available in Ivory, Black, and Champagne\r\n- Sizes: XS, S, M, L, XL",
+    "price": "140.00",
+    "old_price": "170.00",
+    "gender": "women",
+    "image": "products/silk-blouse.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": false,
+    "stock": 17,
+    "created_at": "2026-12-05T10:55:58.724Z",
+    "updated_at": "2026-12-05T11:19:35.081Z"
+  }
+},
+{
+  "model": "main.product",
+  "pk": 6,
+  "fields": {
+    "category": 2,
+    "name": "Tailored Coat",
+    "slug": "tailored-coat",
+    "description": "A sophisticated tailored coat created for a timeless and confident look. Crafted from a premium wool blend, it features a structured silhouette, elegant wide lapels, and a refined button closure. Designed to transition effortlessly between formal occasions and everyday wear, this coat brings understated luxury to any wardrobe.\r\n\r\nFeatures:\r\n- Premium wool blend\r\n- Structured tailored silhouette\r\n- Wide notched lapels\r\n- Classic button closure\r\n- Long sleeves\r\n- Functional side pockets\r\n- Fully lined interior\r\n- Available in Charcoal, Black, and Camel\r\n- Sizes: S, M, L, XL, XXL",
+    "price": "420.00",
+    "old_price": "490.00",
+    "gender": "men",
+    "image": "products/tailored-coat.png",
+    "is_active": true,
+    "is_new": true,
+    "is_bestseller": true,
+    "stock": 9,
+    "created_at": "2026-12-05T11:01:14.516Z",
+    "updated_at": "2026-12-05T11:11:40.377Z"
+  }
+},
+{
+  "model": "main.product",
+  "pk": 7,
+  "fields": {
+    "category": 3,
+    "name": "Leather Belt",
+    "slug": "leather-belt",
+    "description": "A timeless leather belt designed to complete any modern wardrobe. Crafted from premium genuine leather, it features a refined rectangular metal buckle, subtle stitching, and a clean minimalist silhouette. Its versatile design makes it suitable for both formal and casual outfits.\r\n\r\nFeatures:\r\n- Premium genuine leather\r\n- Elegant rectangular metal buckle\r\n- Durable polished hardware\r\n- Refined edge stitching\r\n- Adjustable fastening\r\n- Minimalist timeless design\r\n- Available in Black, Brown, and Dark Brown\r\n- Sizes: 85 cm, 90 cm, 95 cm, 100 cm, 105 cm",
+    "price": "95.00",
+    "old_price": "120.00",
+    "gender": "unisex",
+    "image": "",
+    "is_active": true,
+    "is_new": false,
+    "is_bestseller": true,
+    "stock": 25,
+    "created_at": "2026-12-05T11:03:39.407Z",
+    "updated_at": "2026-12-05T11:03:39.407Z"
+  }
+},
+{
+  "model": "main.order",
+  "pk": 1,
+  "fields": {
+    "customer_name": "Maximus Meridiy",
+    "email": "gladiator@gmail.com",
+    "phone": "996 334 555 666",
+    "address": "house 123",
+    "city": "Rome",
+    "postal_code": "4356",
+    "shipping_cost": "5.00",
+    "status": "pending",
+    "created_at": "2026-12-05T11:11:40.377Z",
+    "updated_at": "2026-12-05T11:11:40.377Z"
+  }
+},
+{
+  "model": "main.order",
+  "pk": 2,
+  "fields": {
+    "customer_name": "Maximus Meridiy",
+    "email": "gladiator@gmail.com",
+    "phone": "+996334555666",
+    "address": "house 123",
+    "city": "Rome",
+    "postal_code": "4356",
+    "shipping_cost": "5.00",
+    "status": "pending",
+    "created_at": "2026-12-05T11:13:02.578Z",
+    "updated_at": "2026-12-05T11:13:02.578Z"
+  }
+},
+{
+  "model": "main.order",
+  "pk": 3,
+  "fields": {
+    "customer_name": "Maximus Meridiy",
+    "email": "gladiator@gmail.com",
+    "phone": "+996334555666",
+    "address": "house 123",
+    "city": "Rome",
+    "postal_code": "4356",
+    "shipping_cost": "5.00",
+    "status": "pending",
+    "created_at": "2026-12-05T11:19:35.077Z",
+    "updated_at": "2026-12-05T11:19:35.077Z"
+  }
+},
+{
+  "model": "main.orderitem",
+  "pk": 1,
+  "fields": {
+    "order": 1,
+    "product": 6,
+    "product_name": "Tailored Coat",
+    "price": "420.00",
+    "quantity": 1
+  }
+},
+{
+  "model": "main.orderitem",
+  "pk": 2,
+  "fields": {
+    "order": 2,
+    "product": 3,
+    "product_name": "Knit Sweater",
+    "price": "160.00",
+    "quantity": 2
+  }
+},
+{
+  "model": "main.orderitem",
+  "pk": 3,
+  "fields": {
+    "order": 3,
+    "product": 5,
+    "product_name": "Silk Blouse",
+    "price": "140.00",
+    "quantity": 1
+  }
+}
+]
